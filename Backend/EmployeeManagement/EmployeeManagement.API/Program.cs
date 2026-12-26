@@ -29,6 +29,15 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+// Apply Pending Database Migrations
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider
+        .GetRequiredService<ApplicationDbContext>();
+
+    dbContext.Database.Migrate();
+}
+
 // Swagger UI
 if (app.Environment.IsDevelopment())
 {
@@ -36,6 +45,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+// HTTPS Redirection
 app.UseHttpsRedirection();
 
 // Enable CORS
