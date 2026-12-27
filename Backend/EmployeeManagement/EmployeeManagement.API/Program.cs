@@ -73,4 +73,7 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+// Home page
+app.MapGet("/", () => "Employee Management API is running");
+
 app.Run();
